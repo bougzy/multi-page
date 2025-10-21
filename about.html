@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About Me - HNG Stage 1 Frontend Task">
+    <title>About Me - HNG Stage 1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #d6ea66 0%, #95a24b 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav a {
+            color: #e1ea66;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover,
+        nav a:focus {
+            color: #8ba24b;
+            outline: 2px solid #99a24b;
+            outline-offset: 4px;
+        }
+
+        main {
+            flex: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            margin-bottom: 2rem;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #e1ea66;
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+            text-align: center;
+        }
+
+        h2 {
+            color: #9ca24b;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            border-bottom: 2px solid #d2ea66;
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            color: #d6ea66;
+            margin: 1.5rem 0 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        p {
+            color: #555;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        strong {
+            color: #8fa24b;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            color: white;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .card {
+                padding: 2rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            nav {
+                padding: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.75rem;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+                align-items: center;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="about.html" aria-current="page">About Me</a></li>
+        </ul>
+    </nav>
+
+    <main data-testid="test-about-page">
+        <div class="card">
+            <h1>About Me</h1>
+            
+            <section class="about-section" data-testid="test-about-bio">
+                <h2>Bio</h2>
+                <p>I'm a passionate frontend developer with a strong focus on creating accessible, user-friendly web experiences. With over 3 years of experience in the industry, I've worked on various projects ranging from small business websites to large-scale web applications.</p>
+                <p>My journey into web development started during my computer science studies, where I discovered my passion for creating interfaces that are both beautiful and functional. Since then, I've continuously expanded my skills and stayed updated with the latest web technologies and best practices.</p>
+                <p>When I'm not coding, you can find me exploring new hiking trails, reading tech blogs, or contributing to open-source projects. I believe in the power of technology to solve real-world problems and am committed to creating digital experiences that make a positive impact.</p>
+            </section>
+        </div>
+        
+        <div class="card">
+            <section class="about-section" data-testid="test-about-goals">
+                <h2>Goals in This Program</h2>
+                <p>Through this HNG internship program, I aim to:</p>
+                <ul>
+                    <li>Enhance my skills in modern frontend frameworks and libraries like React, Vue, and Angular</li>
+                    <li>Learn industry best practices for web accessibility and performance optimization</li>
+                    <li>Collaborate with other developers on real-world projects to improve my teamwork skills</li>
+                    <li>Improve my problem-solving abilities through challenging tasks and code reviews</li>
+                    <li>Build a strong professional network within the tech community</li>
+                    <li>Develop a deeper understanding of user experience principles</li>
+                    <li>Learn how to effectively communicate technical concepts to non-technical stakeholders</li>
+                </ul>
+                <p>I'm excited to push my boundaries and grow as a developer through this immersive learning experience.</p>
+            </section>
+        </div>
+        
+        <div class="card">
+            <section class="about-section" data-testid="test-about-confidence">
+                <h2>Areas of Low Confidence</h2>
+                <p>While I'm comfortable with many aspects of frontend development, there are areas where I'd like to improve:</p>
+                <ul>
+                    <li><strong>Advanced state management:</strong> Working with complex state in large-scale applications</li>
+                    <li><strong>Performance optimization:</strong> Advanced techniques for optimizing large-scale applications</li>
+                    <li><strong>Testing strategies:</strong> Implementing comprehensive testing for complex UI components</li>
+                    <li><strong>Accessibility implementation:</strong> Ensuring WCAG compliance for complex interactive components</li>
+                    <li><strong>Design systems:</strong> Creating and maintaining design systems at scale</li>
+                    <li><strong>Backend integration:</strong> Advanced API integration patterns and error handling</li>
+                    <li><strong>DevOps for frontend:</strong> CI/CD pipelines and deployment strategies</li>
+                </ul>
+                <p>I'm excited to address these areas during the program and become a more well-rounded developer. I believe that acknowledging these gaps is the first step toward meaningful growth.</p>
+            </section>
+        </div>
+        
+        <div class="card">
+            <section class="about-section" data-testid="test-about-future-note">
+                <h2>Note to Future Self</h2>
+                <p>Remember why you started this journey - your passion for creating meaningful digital experiences that make people's lives better. Stay curious, keep learning, and don't be afraid to step out of your comfort zone. The challenges you face today are building the foundation for your growth tomorrow.</p>
+                <p>Always prioritize writing clean, maintainable code and creating accessible experiences for all users. Your work has the power to impact people's lives, so approach it with care and responsibility.</p>
+                <p>When you face obstacles, remember that every expert was once a beginner. Embrace the struggle as part of the learning process. Don't compare your chapter 1 to someone else's chapter 20.</p>
+                <p>Keep building, keep learning, and most importantly, keep helping others along the way. The tech community thrives when we lift each other up.</p>
+            </section>
+        </div>
+        
+        <div class="card">
+            <section class="about-section" data-testid="test-about-extra">
+                <h2>Extra Thoughts</h2>
+                <p>Beyond technical skills, I believe that soft skills like communication, collaboration, and empathy are equally important in creating successful products. Understanding user needs and working effectively in a team environment are crucial aspects of development that I'm continually working to improve.</p>
+                <p>I'm also passionate about mentoring and knowledge sharing within the developer community. I believe that we grow stronger when we lift each other up and share what we've learned along the way. Some of my favorite ways to contribute include:</p>
+                <ul>
+                    <li>Writing technical blog posts to help others understand complex concepts</li>
+                    <li>Participating in code review sessions to learn from and help fellow developers</li>
+                    <li>Contributing to open-source projects that align with my values</li>
+                    <li>Attending and sometimes speaking at local tech meetups</li>
+                </ul>
+                <p>I'm excited about the future of web development and the opportunities to create more inclusive, performant, and user-centered digital experiences. The constant evolution of technology means there's always something new to learn, and that's what makes this field so exciting to me.</p>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 HNG Stage 1 Frontend Task. All rights reserved.</p>
+    </footer>
+</body>
+</html>

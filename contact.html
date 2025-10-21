@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact us - HNG Stage 1 Frontend Task">
+    <title>Contact Us - HNG Stage 1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #e1ea66 0%, #99a24b 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav a {
+            color: #e8ea66;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover,
+        nav a:focus {
+            color: #95a24b;
+            outline: 2px solid #92a24b;
+            outline-offset: 4px;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 100%;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #e1ea66;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 2.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #d6ea66;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .error-message {
+            display: none;
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        input.error,
+        textarea.error {
+            border-color: #dc3545;
+        }
+
+        button {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #ddea66 0%, #9ca24b 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(199, 234, 102, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:focus {
+            outline: 3px solid #99a24b;
+            outline-offset: 3px;
+        }
+
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border: 2px solid #c3e6cb;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            color: white;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .card {
+                padding: 2rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            nav {
+                padding: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.75rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="contact.html" aria-current="page">Contact Us</a></li>
+            <li><a href="about.html">About Me</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="card">
+            <h1>Contact Us</h1>
+
+            <div class="success-message" data-testid="test-contact-success" role="alert">
+                Thank you! Your message has been sent successfully.
+            </div>
+
+            <form id="contactForm" novalidate>
+                <div class="form-group">
+                    <label for="fullName">Full Name <span aria-label="required">*</span></label>
+                    <input 
+                        type="text" 
+                        id="fullName" 
+                        name="fullName"
+                        data-testid="test-contact-name"
+                        aria-describedby="nameError"
+                        required
+                    >
+                    <div class="error-message" id="nameError" data-testid="test-contact-error-name" role="alert">
+                        Please enter your full name.
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address <span aria-label="required">*</span></label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email"
+                        data-testid="test-contact-email"
+                        aria-describedby="emailError"
+                        required
+                    >
+                    <div class="error-message" id="emailError" data-testid="test-contact-error-email" role="alert">
+                        Please enter a valid email address.
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject <span aria-label="required">*</span></label>
+                    <input 
+                        type="text" 
+                        id="subject" 
+                        name="subject"
+                        data-testid="test-contact-subject"
+                        aria-describedby="subjectError"
+                        required
+                    >
+                    <div class="error-message" id="subjectError" data-testid="test-contact-error-subject" role="alert">
+                        Please enter a subject.
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message <span aria-label="required">*</span></label>
+                    <textarea 
+                        id="message" 
+                        name="message"
+                        data-testid="test-contact-message"
+                        aria-describedby="messageError"
+                        required
+                    ></textarea>
+                    <div class="error-message" id="messageError" data-testid="test-contact-error-message" role="alert">
+                        Message must be at least 10 characters long.
+                    </div>
+                </div>
+
+                <button type="submit" data-testid="test-contact-submit">
+                    Send Message
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 HNG Stage 1 Frontend Task. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const form = document.getElementById('contactForm');
+        const fullName = document.getElementById('fullName');
+        const email = document.getElementById('email');
+        const subject = document.getElementById('subject');
+        const message = document.getElementById('message');
+        const successMessage = document.querySelector('[data-testid="test-contact-success"]');
+
+        const nameError = document.getElementById('nameError');
+        const emailError = document.getElementById('emailError');
+        const subjectError = document.getElementById('subjectError');
+        const messageError = document.getElementById('messageError');
+
+        function validateName() {
+            if (fullName.value.trim() === '') {
+                showError(fullName, nameError);
+                return false;
+            } else {
+                hideError(fullName, nameError);
+                return true;
+            }
+        }
+
+        function validateEmail() {
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email.value.trim())) {
+                showError(email, emailError);
+                return false;
+            } else {
+                hideError(email, emailError);
+                return true;
+            }
+        }
+
+        function validateSubject() {
+            if (subject.value.trim() === '') {
+                showError(subject, subjectError);
+                return false;
+            } else {
+                hideError(subject, subjectError);
+                return true;
+            }
+        }
+
+        function validateMessage() {
+            if (message.value.trim().length < 10) {
+                showError(message, messageError);
+                return false;
+            } else {
+                hideError(message, messageError);
+                return true;
+            }
+        }
+
+        function showError(input, errorElement) {
+            input.classList.add('error');
+            errorElement.classList.add('show');
+        }
+
+        function hideError(input, errorElement) {
+            input.classList.remove('error');
+            errorElement.classList.remove('show');
+        }
+
+        fullName.addEventListener('blur', validateName);
+        email.addEventListener('blur', validateEmail);
+        subject.addEventListener('blur', validateSubject);
+        message.addEventListener('blur', validateMessage);
+
+        fullName.addEventListener('input', () => {
+            if (fullName.classList.contains('error')) {
+                validateName();
+            }
+        });
+
+        email.addEventListener('input', () => {
+            if (email.classList.contains('error')) {
+                validateEmail();
+            }
+        });
+
+        subject.addEventListener('input', () => {
+            if (subject.classList.contains('error')) {
+                validateSubject();
+            }
+        });
+
+        message.addEventListener('input', () => {
+            if (message.classList.contains('error')) {
+                validateMessage();
+            }
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const isNameValid = validateName();
+            const isEmailValid = validateEmail();
+            const isSubjectValid = validateSubject();
+            const isMessageValid = validateMessage();
+
+            if (isNameValid && isEmailValid && isSubjectValid && isMessageValid) {
+                successMessage.classList.add('show');
+                form.reset();
+                
+                setTimeout(() => {
+                    successMessage.classList.remove('show');
+                }, 5000);
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+    </script>
+</body>
+</html>
